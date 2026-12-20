@@ -30,7 +30,7 @@ export default function WordStudyPopover({ word, context, start, passage, trigge
   const evidence = useMemo(() => miniClue || (result && !result.directionalBase
     ? bibleSentenceEvidence(sentence, start, result.candidates) || analyzeInflectionContext(context, start, result.candidates, nearby)
     : null), [context, start, result, nearby, miniClue, sentence]);
-  const displayCandidates = useMemo(() => orderCandidates(result?.candidates || [], evidence), [result, evidence]);
+  const orderedCandidates = useMemo(() => orderCandidates(result?.candidates || [], evidence), [result, evidence]);
   useEffect(() => { onEvidence(evidence); }, [evidence, onEvidence]);
   useEffect(() => {
     const controller = new AbortController();
@@ -88,6 +88,8 @@ export default function WordStudyPopover({ word, context, start, passage, trigge
   const container = trigger.closest('dialog') || document.body;
   const gloss = bibleName(word, context, start, passage);
   const name = gloss?.contextual && (evidence?.reading || evidence?.parts || result?.directionalBase) ? null : gloss;
+  // A reviewed reading replaces the raw homographs, as in the full dialog.
+  const displayCandidates = name && 'hideHomographs' in name && name.hideHomographs ? [] : orderedCandidates;
   const approximatePronunciation = !!name && !name.noun;
   const selectedPronunciation = name?.pronunciation || evidence?.pronunciation || (evidence?.phraseMeaning === 'you remember me' ? 'yaadawey' : result?.directionalPrefix === 'ور' ? 'war-óoleGul, composed' : result?.directionalPrefix === 'را' ? 'raa-leGúlee, composed' : result && !result.alternativeSurface && displayCandidates[0]
     ? [...new Set(displayCandidates[0].matches.map(form => form.f).filter(Boolean))].join(' / ') || (displayCandidates[0].dictionaryMatch ? displayCandidates[0].f : '')

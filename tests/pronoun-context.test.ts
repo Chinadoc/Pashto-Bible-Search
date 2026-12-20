@@ -9,6 +9,52 @@ const john = 'هغه د خپلې زیاتې مهربانۍ له مخې مونږ 
 
 describe('reviewed Bible glossary', () => {
   const passage = { reference: 'John 1:28' };
+  it.each([
+    ['الیزابت', 'Elizabeth'],
+    ['جبراییل', 'Gabriel'],
+  ])('identifies %s in Luke 1:26 only in Bible study', (word, meaning) => {
+    const verse = 'د الیزابت د امیدوارۍ په شپږمه میاشت خدای جبراییل فرښته';
+    const start = verse.indexOf(word);
+    expect(bibleName(word, verse, start, { reference: 'Luke 1:26' })).toMatchObject({
+      meaning, kind: 'Bible name', pronunciation: expect.stringMatching(/\S/),
+      source: { chapter: 'Luke 1', url: 'https://afghanbibles.org/eng/pashto-bible/luke/luke-1' },
+    });
+    expect(bibleName(word, verse, start)).toBeNull();
+  });
+  it('identifies Jacob in Luke 1:33 without assigning that identity to James elsewhere', () => {
+    const text = 'د یعقوب په اولادې باندې';
+    expect(bibleName('یعقوب', text, 2, { reference: 'Luke 1:33' })).toMatchObject({
+      meaning: 'Jacob', kind: 'Bible name', pronunciation: "ya'qoob", source: { chapter: 'Luke 1' },
+    });
+    expect(bibleName('يعقوب', text, 2, { reference: 'Luke 1:33' })?.meaning).toBe('Jacob');
+    expect(bibleName('یعقوب', 'یعقوب', 0, { reference: 'Luke 6:14' })).toBeNull();
+  });
+  it('attributes “never” to the negative phrase in Luke 1:33', () => {
+    for (const word of ['ختمیږي', 'ختمېږي']) {
+      const text = `د هغه پاچاهي به هېڅکله نه ${word}.`;
+      expect(bibleName(word, text, text.indexOf(word), { reference: 'Luke 1:33' })).toMatchObject({
+        meaning: 'Will never end (unending)', note: expect.stringContaining('ختمېدل'),
+      });
+      expect(bibleName(word, word, 0, { reference: 'Luke 1:33' })).toBeNull();
+    }
+  });
+  it('explains کېدای together with شي in Mary’s question', () => {
+    const text = 'مریم فرښتې ته وویل: «داسې څنګه کېدای شي؟';
+    const passage = { reference: 'Luke 1:34' };
+    expect(bibleName('کېدای', text, text.indexOf('کېدای'), passage)).toMatchObject({
+      meaning: 'How can this be?', note: expect.stringContaining('کېدای شي'),
+    });
+    expect(bibleName('کېدای', 'داسې څنګه کېدای', 'داسې څنګه '.length, passage)).toBeNull();
+  });
+  it('reads the attention command in Luke without overriding unrelated uses of ګوره', () => {
+    for (const [reference, text] of [['Luke 1:31', 'ګوره، ته به امیدواره شې'], ['Luke 1:20', 'خو ګوره، ته به ګونګ شې']]) {
+      expect(bibleName('ګوره', text, text.indexOf('ګوره'), { reference })).toMatchObject({
+        meaning: 'Look! (Behold!)', kind: 'In this verse', note: expect.stringContaining('کتل'),
+      });
+    }
+    expect(bibleName('ګوره', 'دوه ګوره', 4, { reference: 'Luke 1:31' })).toBeNull();
+    expect(bibleName('ګوره', 'ګوره، ته به امیدواره شې', 0, { reference: 'John 1:31' })).toBeNull();
+  });
   it('handles equivalent keyboard spellings, and scopes the Bethany verse note', () => {
     const spelling = 'بيتِ‌عنياه';
     expect(bibleName(spelling, spelling, 0, passage)?.note).toContain('across the Jordan');

@@ -22,6 +22,7 @@ type BibleGloss = {
   noun?: NounParadigm;
 };
 
+const lukeSource = { chapter: 'Luke 1', url: 'https://afghanbibles.org/eng/pashto-bible/luke/luke-1' };
 const johnSource = { chapter: 'John 1', url: 'https://afghanbibles.org/eng/pashto-bible/john/john-1' };
 const yousafzaiColossians4 = { chapter: 'Colossians 4', url: 'https://pashtozeray.org/eng/yousafzai_bible/colossians-4/' };
 const laodiceaNote = 'An ancient city near Colossae, in what is now Türkiye.';
@@ -30,6 +31,8 @@ const laodiceaNote = 'An ancient city near Colossae, in what is now Türkiye.';
 // Notes about a specific occurrence in John 1 are scoped to that verse.
 const nameKey = (word: string) => normalizeForm(word).replace(/[\u200c\u200d]/gu, '').replace(/ي/gu, 'ی');
 const nameEntries: [string, BibleGloss][] = [
+  ['الیزابت', { meaning: 'Elizabeth', pronunciation: 'eleezabet', note: 'The mother of John the Baptist.', source: lukeSource }],
+  ['جبراییل', { meaning: 'Gabriel', pronunciation: "jabraa'eel", note: 'The angel God sent to Mary.', source: lukeSource }],
   ['اشعیا', { meaning: 'Isaiah', pronunciation: "ash'yaa", note: 'The prophet Isaiah.', johnVerses: [23], johnNote: 'John quotes the prophet Isaiah here.' }],
   ['بیتعنیا', { meaning: 'Bethany', pronunciation: "bayt-anyaa", note: 'A place name in the Gospels.', johnVerses: [28], johnNote: 'Here this is Bethany across the Jordan, where John was baptizing.' }],
   ['بیتعنیاه', { meaning: 'Bethany', pronunciation: "bayt-anyaa", note: 'A place name in the Gospels.', johnVerses: [28], johnNote: 'Here this is Bethany across the Jordan, where John was baptizing.' }],
@@ -138,6 +141,42 @@ export function bibleName(word: string, text: string, start: number, passage?: {
   // Compare joiners and alternate keyboard yeh only for known Bible names.
   // The main dictionary keeps its distinct Pashto yeh endings.
   const key = nameKey(word);
+  // The same Pashto spelling can also refer to James in other passages.
+  if (key === 'یعقوب' && passage.reference === 'Luke 1:33') {
+    return {
+      meaning: 'Jacob', pronunciation: "ya'qoob", kind: 'Bible name',
+      note: 'The patriarch also called Israel. د یعقوب په اولادې باندې means “over Jacob’s descendants.”',
+      source: lukeSource, contextual: false, noun: undefined,
+    };
+  }
+  if (passage.reference === 'Luke 1:33' && (key === nameKey('ختمیږي') || key === nameKey('ختمېږي')) &&
+      /(?:^|\s)به\s+هېڅکله\s+نه$/u.test(normalizeForm(text.slice(0, start)))) {
+    return {
+      meaning: 'Will never end (unending)', pronunciation: 'khatméGee', kind: 'In this verse',
+      note: 'ختمیږي means “ends,” from ختمېدل (to come to an end). به marks the future and هېڅکله نه means “never.” His kingdom will never end.',
+      source: lukeSource, contextual: true, noun: undefined, hideHomographs: true,
+    };
+  }
+  if (passage.reference === 'Luke 1:34' && key === 'کېدای' &&
+      /داسې\s+څنګه$/u.test(normalizeForm(text.slice(0, start))) &&
+      /^شي(?=[؟?\s]|$)/u.test(normalizeForm(text.slice(start + word.length)))) {
+    return {
+      meaning: 'How can this be?', pronunciation: 'kedáay', kind: 'In this verse',
+      note: 'کېدای شي means “can happen” or “is possible.” څنګه means “how.” Mary asks how this could happen.',
+      source: lukeSource, contextual: true, noun: undefined, hideHomographs: true,
+    };
+  }
+  // Both announcements use ګوره، ته به … to get the listener’s attention.
+  // The offline index only has unrelated nominal matches for this spelling.
+  if (key === 'ګوره' && /^Luke 1:(20|31)$/u.test(passage.reference) &&
+      /^(?:خو)?$/u.test(normalizeForm(text.slice(0, start))) &&
+      /^[،,]\s*ته\s+به\s/u.test(normalizeForm(text.slice(start + word.length)))) {
+    return {
+      meaning: 'Look! (Behold!)', pronunciation: 'góra', kind: 'In this verse',
+      note: 'Gabriel calls attention to what comes next. ګوره is the singular command form of کتل (to look).',
+      source: lukeSource, contextual: true, noun: undefined, hideHomographs: true,
+    };
+  }
   const gloss = glosses.get(key) || contextualGlosses.get(normalizeForm(word));
   if (!gloss) return null;
   const johnVerse = /^John 1:(\d+)$/u.exec(passage.reference)?.[1];
