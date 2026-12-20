@@ -9,6 +9,12 @@ const lookup = createLookup(data);
 const sentence = 'دا د خدای د زوی عیسی مسیح د زېري پیل دی.';
 
 describe('official LingDocs data and reverse lookup', () => {
+  it('links بیانوي to the dictionary verb without merging yeh endings', () => {
+    const entry = supplementalCandidates('بیانوي')[0];
+    expect(data.entries.find(e => e.id === entry.id)).toMatchObject({ p: 'بیانول', e: entry.e });
+    expect(entry.matches).toMatchObject([{ p: 'بیانوي', f: 'bayaanawee', state: 'imperfective-nonimperative' }]);
+    expect(supplementalCandidates('بیانوی')).toEqual([]);
+  });
   it('finds the present verb یادوئ from the Bible passage', () => {
     const entry = supplementalCandidates('یادوئ')[0];
     expect(entry).toMatchObject({ p: 'یادول', e: expect.stringContaining('remember') });

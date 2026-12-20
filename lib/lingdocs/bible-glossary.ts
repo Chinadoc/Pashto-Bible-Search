@@ -166,6 +166,14 @@ export function bibleName(word: string, text: string, start: number, passage?: {
       source: lukeSource, contextual: true, noun: undefined, hideHomographs: true,
     };
   }
+  if (passage.reference === 'Luke 1:46' && normalizeForm(word) === 'بیانوي' &&
+      /^مې\s+زړه\s+لویي\s+د\s+څښتن(?=\s|$|[،.۔»])/u.test(normalizeForm(text.slice(start + word.length)))) {
+    return {
+      meaning: 'Proclaims', pronunciation: 'bayaanawee', kind: 'In this verse',
+      note: '“My heart proclaims the greatness of the Lord.” بیانوي is the third-person present of بیانول (to declare or describe).',
+      source: lukeSource, contextual: true, noun: undefined,
+    };
+  }
   // Both announcements use ګوره، ته به … to get the listener’s attention.
   // The offline index only has unrelated nominal matches for this spelling.
   if (key === 'ګوره' && /^Luke 1:(20|31)$/u.test(passage.reference) &&

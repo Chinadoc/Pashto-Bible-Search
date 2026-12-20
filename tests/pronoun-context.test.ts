@@ -46,6 +46,14 @@ describe('reviewed Bible glossary', () => {
     });
     expect(bibleName('کېدای', 'داسې څنګه کېدای', 'داسې څنګه '.length, passage)).toBeNull();
   });
+  it('reads بیانوي in the opening line of Mary’s song', () => {
+    const text = 'مریم وویل: «بیانوي مې زړه لویي د څښتن';
+    const start = text.indexOf('بیانوي');
+    expect(bibleName('بیانوي', text, start, { reference: 'Luke 1:46' })).toMatchObject({
+      meaning: 'Proclaims', note: expect.stringContaining('My heart proclaims'), source: { chapter: 'Luke 1' },
+    });
+    expect(bibleName('بیانوي', text, start, { reference: 'Luke 1:47' })).toBeNull();
+  });
   it('reads the attention command in Luke without overriding unrelated uses of ګوره', () => {
     for (const [reference, text] of [['Luke 1:31', 'ګوره، ته به امیدواره شې'], ['Luke 1:20', 'خو ګوره، ته به ګونګ شې']]) {
       expect(bibleName('ګوره', text, text.indexOf('ګوره'), { reference })).toMatchObject({

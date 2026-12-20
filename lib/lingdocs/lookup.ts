@@ -29,9 +29,15 @@ export function verifiedVerbBreakdown(word: string, entry: Candidate | null) {
   return { head: 'و', stem: 'کړ', ending: 'ئ' };
 }
 /** A small, reviewed supplement to the generated static index. The compiler
- * currently skips stative compounds; these exact cells come from LingDocs
+ * skips some stative compounds. The یادوئ cells come from LingDocs
  * 9.2.6 conjugateVerb(یادول, یاد), including the distinct past stress. */
 export function supplementalCandidates(word: string): Candidate[] {
+  // بیانول has no generated forms. Keep the present ending ي distinct from ی.
+  if (normalizeForm(word) === 'بیانوي') {
+    const forms = [{ p: 'بیانوي', f: 'bayaanawee', gender: '', state: 'imperfective-nonimperative' }];
+    return [{ id: 1527812277, p: 'بیانول', f: 'bayaanawúl', e: 'to describe, tell, explain, narrate, declare',
+      c: 'v. stat. comp. trans.', pattern: 0, dictionaryMatch: false, forms, matches: forms }];
+  }
   if (normalizeForm(word) !== 'یادوئ') return [];
   const forms: InflectedForm[] = [
     { p: 'یادوئ', f: 'yaadawey', gender: '', state: 'imperfective-nonimperative' },
