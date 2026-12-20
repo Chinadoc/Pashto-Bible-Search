@@ -11,7 +11,10 @@
     "web:build": "opennextjs-cloudflare build --config wrangler.web.jsonc",
     "web:preview": "opennextjs-cloudflare preview --config wrangler.web.jsonc",
     "web:deploy": "opennextjs-cloudflare build --config wrangler.web.jsonc && opennextjs-cloudflare deploy --config wrangler.web.jsonc",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "predev": "node scripts/build-lingdocs-assets.mjs",
+    "prebuild": "node scripts/build-lingdocs-assets.mjs",
+    "pretest": "node scripts/build-lingdocs-assets.mjs"
   },
   "dependencies": {
     "@auth/d1-adapter": "^1.11.1",
@@ -38,6 +41,7 @@
     "@types/react": "^18.2.79",
     "@types/react-dom": "^18.2.25",
     "autoprefixer": "^10.4.19",
+    "esbuild": "0.28.2",
     "eslint": "^8.57.0",
     "eslint-config-next": "^15.5.28",
     "postcss": "^8.5.31",

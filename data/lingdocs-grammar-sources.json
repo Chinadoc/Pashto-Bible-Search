@@ -1,0 +1,428 @@
+{
+  "repository": "https://git.lingdocs.com/lingdocs/pashto-grammar",
+  "commit": "3151052143d2d3c8c32dda00ff1ceb780f66fc1e",
+  "treeSource": "https://git.lingdocs.com/api/v1/repos/lingdocs/pashto-grammar/git/trees/3151052143d2d3c8c32dda00ff1ceb780f66fc1e?recursive=1",
+  "checkedOn": "2026-11-13",
+  "license": "CC BY-SA 4.0 (book content only; app code has a separate license)",
+  "scope": "Complete source-topic index, not complete parsing coverage. No prose or application code copied.",
+  "implemented": [
+    "Official dictionary-driven nominal form generation and reverse spelling lookup",
+    "Immediate adjacent د cue for compatible first-inflection nominal candidates; no full attachment parse",
+    "Selected adjacent two-part sandwich cues and limited pattern-1 masculine mayonnaise explanations; no full phrase parser"
+  ],
+  "topics": [
+    {
+      "path": "src/content/compound-verbs/dynamic-compounds.mdx",
+      "blob": "89be04896d47bd03db2cf0d193713102cc7afb92",
+      "url": "https://grammar.lingdocs.com/compound-verbs/dynamic-compounds/",
+      "title": "compound verbs · dynamic compounds",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/compound-verbs/helper-verbs.mdx",
+      "blob": "7a53763a4804625ad53d984d9c370c0a30ce1ec1",
+      "url": "https://grammar.lingdocs.com/compound-verbs/helper-verbs/",
+      "title": "compound verbs · helper verbs",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/compound-verbs/intro.mdx",
+      "blob": "9f09d32b16ae70589fb5caf56f8e14274f9ffe22",
+      "url": "https://grammar.lingdocs.com/compound-verbs/intro/",
+      "title": "compound verbs · intro",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/compound-verbs/more-on-compounds.mdx",
+      "blob": "08f7a4d22110ab4a5e33bd2586fbf6ab7e2b8358",
+      "url": "https://grammar.lingdocs.com/compound-verbs/more-on-compounds/",
+      "title": "compound verbs · more on compounds",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/compound-verbs/stative-compounds.mdx",
+      "blob": "1f7fd3b0bd5886c38f8042a6375c9fc472b9d031",
+      "url": "https://grammar.lingdocs.com/compound-verbs/stative-compounds/",
+      "title": "compound verbs · stative compounds",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/dictionary.mdx",
+      "blob": "6a7c1f51412f0169072d04f3dbc0e7ee4f14ecdb",
+      "url": "https://grammar.lingdocs.com/dictionary/",
+      "title": "dictionary",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/equatives/habitual-equative.mdx",
+      "blob": "91875ea674aba58473797a5417618aa7c4098a7c",
+      "url": "https://grammar.lingdocs.com/equatives/habitual-equative/",
+      "title": "equatives · habitual equative",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/equatives/other-equatives.mdx",
+      "blob": "e214b6366127dfbf0eb2c5c6d3a245d3f3c8a84f",
+      "url": "https://grammar.lingdocs.com/equatives/other-equatives/",
+      "title": "equatives · other equatives",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/equatives/present-equative.mdx",
+      "blob": "209c8cd9a82be381e4a61286aa1ada6669d4efdf",
+      "url": "https://grammar.lingdocs.com/equatives/present-equative/",
+      "title": "equatives · present equative",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/games.mdx",
+      "blob": "58d00d0da983ea276470d3f50e7ce90cc4df2254",
+      "url": "https://grammar.lingdocs.com/games/",
+      "title": "games",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/inflection/inflection-intro.mdx",
+      "blob": "513c94bd27e79a8f4603e18641756af0507b0b9a",
+      "url": "https://grammar.lingdocs.com/inflection/inflection-intro/",
+      "title": "inflection · inflection intro",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/inflection/inflection-patterns.mdx",
+      "blob": "f4d7f1aacafdf7eb3c7f820863c19025dc84087e",
+      "url": "https://grammar.lingdocs.com/inflection/inflection-patterns/",
+      "title": "inflection · inflection patterns",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/inflection/mayonnaise.mdx",
+      "blob": "59624021d297646ba02ac558746e05eff3decdb9",
+      "url": "https://grammar.lingdocs.com/inflection/mayonnaise/",
+      "title": "inflection · mayonnaise",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/inflection/vocative.mdx",
+      "blob": "c8d627ed2167eaa16a3ac8f07927f10fe909b967",
+      "url": "https://grammar.lingdocs.com/inflection/vocative/",
+      "title": "inflection · vocative",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/intro.mdx",
+      "blob": "8a79d3f8ae5096d45438a81da0a89edf054fc585",
+      "url": "https://grammar.lingdocs.com/intro/",
+      "title": "intro",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/nouns/bundled-plurals.mdx",
+      "blob": "32da620eee2e0e3fa3ad20fc441963b203be5591",
+      "url": "https://grammar.lingdocs.com/nouns/bundled-plurals/",
+      "title": "nouns · bundled plurals",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/nouns/demonstratives.mdx",
+      "blob": "eeecc818c3123f655adb83ee6ede110612e49054",
+      "url": "https://grammar.lingdocs.com/nouns/demonstratives/",
+      "title": "nouns · demonstratives",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/nouns/determiners.mdx",
+      "blob": "ecfb52d76eeea6c9f59694f31fe77ae9d6d09ac5",
+      "url": "https://grammar.lingdocs.com/nouns/determiners/",
+      "title": "nouns · determiners",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/nouns/nouns-gender.mdx",
+      "blob": "d77dcf1a3d75d3e4205fd2195fdb7cbba86d5ed5",
+      "url": "https://grammar.lingdocs.com/nouns/nouns-gender/",
+      "title": "nouns · nouns gender",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/nouns/nouns-plural.mdx",
+      "blob": "dc9bd354e57718ad5d8c07c8bdedaea54fb5480c",
+      "url": "https://grammar.lingdocs.com/nouns/nouns-plural/",
+      "title": "nouns · nouns plural",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/nouns/nouns-unisex.mdx",
+      "blob": "3f6ea36a74bf1679fce5de87a64c6265e643599f",
+      "url": "https://grammar.lingdocs.com/nouns/nouns-unisex/",
+      "title": "nouns · nouns unisex",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/nouns/special-plurals.mdx",
+      "blob": "70f5d05b2c785af5877464ed6ed1d0d5af8c7857",
+      "url": "https://grammar.lingdocs.com/nouns/special-plurals/",
+      "title": "nouns · special plurals",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/participles/intro.mdx",
+      "blob": "c7761baf13760e39051b337a02b0b8e5c75b3794",
+      "url": "https://grammar.lingdocs.com/participles/intro/",
+      "title": "participles · intro",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/phrase-builder.mdx",
+      "blob": "3ab414edbd9e360c9d8a7553f937a3f35cc2dc86",
+      "url": "https://grammar.lingdocs.com/phrase-builder/",
+      "title": "phrase builder",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/phrase-structure/ap.mdx",
+      "blob": "a0fb591da5eda47b56f30f8e8c57e4a4e83b5de7",
+      "url": "https://grammar.lingdocs.com/phrase-structure/ap/",
+      "title": "phrase structure · ap",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/phrase-structure/blocks-and-kids.mdx",
+      "blob": "b0f6f9d9dab817af5b161f9df57d54b8cdde93a2",
+      "url": "https://grammar.lingdocs.com/phrase-structure/blocks-and-kids/",
+      "title": "phrase structure · blocks and kids",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/phrase-structure/complement.mdx",
+      "blob": "811c941018d84e227a8901f3e03b5ca7a844e08c",
+      "url": "https://grammar.lingdocs.com/phrase-structure/complement/",
+      "title": "phrase structure · complement",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/phrase-structure/ep.mdx",
+      "blob": "a96110f433863f3771938bceeb7cc41698bbd1d3",
+      "url": "https://grammar.lingdocs.com/phrase-structure/ep/",
+      "title": "phrase structure · ep",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/phrase-structure/np.mdx",
+      "blob": "0d7b46d9cf9ea301ef8766229253468e07cc7de9",
+      "url": "https://grammar.lingdocs.com/phrase-structure/np/",
+      "title": "phrase structure · np",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/phrase-structure/shortening-vps.mdx",
+      "blob": "135b7a22510edc89d322a533f2e9d4c109e9a2fb",
+      "url": "https://grammar.lingdocs.com/phrase-structure/shortening-vps/",
+      "title": "phrase structure · shortening vps",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/phrase-structure/vp.mdx",
+      "blob": "932e0bf9e763d4fd6c9bb2ee5e7dd50204149d1a",
+      "url": "https://grammar.lingdocs.com/phrase-structure/vp/",
+      "title": "phrase structure · vp",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/practice-tools/pronoun-picker.mdx",
+      "blob": "0e6d408552abee3d741d5c64a24e607c30f47a44",
+      "url": "https://grammar.lingdocs.com/practice-tools/pronoun-picker/",
+      "title": "practice tools · pronoun picker",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/pronouns/pronouns-basic.mdx",
+      "blob": "d3c35eac4ee7d15da6f47c1cc6464e912503ca49",
+      "url": "https://grammar.lingdocs.com/pronouns/pronouns-basic/",
+      "title": "pronouns · pronouns basic",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/pronouns/pronouns-directional.mdx",
+      "blob": "e01565ff0fa731ba217912eb72906052844abc6f",
+      "url": "https://grammar.lingdocs.com/pronouns/pronouns-directional/",
+      "title": "pronouns · pronouns directional",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/pronouns/pronouns-indefinite.mdx",
+      "blob": "71e02c4a9ac03ae25f2b96789b07d3d241cd2958",
+      "url": "https://grammar.lingdocs.com/pronouns/pronouns-indefinite/",
+      "title": "pronouns · pronouns indefinite",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/pronouns/pronouns-mini.mdx",
+      "blob": "4007da9044646b3f6271ad314d3acbc32a8ab595",
+      "url": "https://grammar.lingdocs.com/pronouns/pronouns-mini/",
+      "title": "pronouns · pronouns mini",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/recipes/unreal-conditionals.mdx",
+      "blob": "fa0bc26dad80bd10167893d541a2290bbbf02445",
+      "url": "https://grammar.lingdocs.com/recipes/unreal-conditionals/",
+      "title": "recipes · unreal conditionals",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/sandwiches/sandwiches.mdx",
+      "blob": "028c236600629b8c94651877384cd815ca64efec",
+      "url": "https://grammar.lingdocs.com/sandwiches/sandwiches/",
+      "title": "sandwiches · sandwiches",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/ability.mdx",
+      "blob": "cb21bbc4451e1b7fe0ca460400fd1b09656a9068",
+      "url": "https://grammar.lingdocs.com/verbs/ability/",
+      "title": "verbs · ability",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/all-perfect-verbs.mdx",
+      "blob": "ddbcac3b8f1e289300d461927b1379c2639f554e",
+      "url": "https://grammar.lingdocs.com/verbs/all-perfect-verbs/",
+      "title": "verbs · all perfect verbs",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/future-verbs.mdx",
+      "blob": "8de6e794333c816b2773eb695dca46c57f7a5856",
+      "url": "https://grammar.lingdocs.com/verbs/future-verbs/",
+      "title": "verbs · future verbs",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/imperative-verbs.mdx",
+      "blob": "971a1926b1d4a4ea302e3d14d5cdb45ae0818e5f",
+      "url": "https://grammar.lingdocs.com/verbs/imperative-verbs/",
+      "title": "verbs · imperative verbs",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/jussive.mdx",
+      "blob": "ebf9edc4ef4cdb8ea94af14c3e36749addcabcf6",
+      "url": "https://grammar.lingdocs.com/verbs/jussive/",
+      "title": "verbs · jussive",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/master-chart.mdx",
+      "blob": "f06b82513ecd52cc49f7d1e44e528009d1d3e0bb",
+      "url": "https://grammar.lingdocs.com/verbs/master-chart/",
+      "title": "verbs · master chart",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/negative.mdx",
+      "blob": "f10db926792eb9100f4ddb4ab1ff031b6c4e9b02",
+      "url": "https://grammar.lingdocs.com/verbs/negative/",
+      "title": "verbs · negative",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/passive-voice.mdx",
+      "blob": "85560d7771367b24ac1e3e204c79860ff45cb2e0",
+      "url": "https://grammar.lingdocs.com/verbs/passive-voice/",
+      "title": "verbs · passive voice",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/past-verbs.mdx",
+      "blob": "0de1d1a7a9e8ad8611dbf8520cfa51012ac294e4",
+      "url": "https://grammar.lingdocs.com/verbs/past-verbs/",
+      "title": "verbs · past verbs",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/perfect-verbs-intro.mdx",
+      "blob": "17559ecbc2d3f0148bbc62d481748026496282e0",
+      "url": "https://grammar.lingdocs.com/verbs/perfect-verbs-intro/",
+      "title": "verbs · perfect verbs intro",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/present-verbs.mdx",
+      "blob": "921aab8c74702d16760191d173a003630a763988",
+      "url": "https://grammar.lingdocs.com/verbs/present-verbs/",
+      "title": "verbs · present verbs",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/roots-and-stems.mdx",
+      "blob": "25d8a57ac3a8b91ae14ff60dc336c562a7998057",
+      "url": "https://grammar.lingdocs.com/verbs/roots-and-stems/",
+      "title": "verbs · roots and stems",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/subjunctive-verbs.mdx",
+      "blob": "7e6b346ed2d2126e22713e46779ae80e9216c9d8",
+      "url": "https://grammar.lingdocs.com/verbs/subjunctive-verbs/",
+      "title": "verbs · subjunctive verbs",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/verb-aspect.mdx",
+      "blob": "4c474e8619ebd1d6651ccddb39164c925d6e11c3",
+      "url": "https://grammar.lingdocs.com/verbs/verb-aspect/",
+      "title": "verbs · verb aspect",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/verb-endings.mdx",
+      "blob": "ea8b2ca62986a5b72caa4266eba4d2c4334fb832",
+      "url": "https://grammar.lingdocs.com/verbs/verb-endings/",
+      "title": "verbs · verb endings",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/verbs/verbs-intro.mdx",
+      "blob": "a3d94bfdb971e33cc41bb88c165c8a26f1f2a2f3",
+      "url": "https://grammar.lingdocs.com/verbs/verbs-intro/",
+      "title": "verbs · verbs intro",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/writing/diacritics.mdx",
+      "blob": "1567278d369b62f787218eb3ef861ffc7fc08ce6",
+      "url": "https://grammar.lingdocs.com/writing/diacritics/",
+      "title": "writing · diacritics",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/writing/minimal-pairs.mdx",
+      "blob": "71d78f49f5ee8e356971433b0afb4c597df61ce7",
+      "url": "https://grammar.lingdocs.com/writing/minimal-pairs/",
+      "title": "writing · minimal pairs",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/writing/phonetics.mdx",
+      "blob": "f0970d11c6ea1108d42553e746c059fa443529bc",
+      "url": "https://grammar.lingdocs.com/writing/phonetics/",
+      "title": "writing · phonetics",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/writing/the-five-yeys.mdx",
+      "blob": "7aa7d6f3765d3ea8badfc7b135e1b7c6a5cc876e",
+      "url": "https://grammar.lingdocs.com/writing/the-five-yeys/",
+      "title": "writing · the five yeys",
+      "coverage": "reference-indexed"
+    },
+    {
+      "path": "src/content/writing/typing-issues.mdx",
+      "blob": "6042987c7ee4fb24e5189f149b57ea85d64a363e",
+      "url": "https://grammar.lingdocs.com/writing/typing-issues/",
+      "title": "writing · typing issues",
+      "coverage": "reference-indexed"
+    }
+  ]
+}

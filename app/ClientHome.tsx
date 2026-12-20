@@ -3770,7 +3770,8 @@ export default function ClientHome({ initialTab = 'search', initialBibleTab = 'b
                           </span>
                           <div className="flex-1">
                             <p dir="rtl" className="text-lg leading-relaxed text-gray-900 dark:text-gray-100" style={{ fontFamily: "'Noto Naskh Arabic', 'Arial', sans-serif" }}>
-                              <InteractiveVerse text={verse.text} showAnalysis={true} />
+                              <InteractiveVerse text={verse.text} showAnalysis={true}
+                                passage={{ verse: Number(verse.verse), reference: `${selectedBook} ${selectedChapter}:${verse.verse}`, neighbors: [] }} />
                             </p>
                           </div>
                         </div>

@@ -16,3 +16,5 @@ recovered_audio/
 *.tsbuildinfo
 test-results
 playwright-report
+
+/public/lingdocs/
